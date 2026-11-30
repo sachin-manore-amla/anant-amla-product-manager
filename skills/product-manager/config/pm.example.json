@@ -1,0 +1,324 @@
+{
+    "teams":  [
+                  "Tech Bridge",
+                  "Tech Rocket",
+                  "DB Team"
+              ],
+    "velocityTeams":  [
+                          "Tech Bridge",
+                          "Tech Rocket",
+                          "DB Team"
+                      ],
+    "project":  "Z10",
+    "hoursPerDay":  7,
+    "customerComponent":  "ZLMC",
+    "clientField":  "customfield_10581",
+    "clientTiers":  {"A": ["Apex","Gordon Electric","Kleen Rite","Knox","Xngage","GSW"], "B": ["Etna","FloWorks","Jensen","Koozie","Labelmaster","Takeya","The Recreational Group","Luminous Lab","MacGregor","Summit Group"], "C": ["BI Worldwide","Arch Promo"], "default": "D"},
+    "impactField":  "customfield_10101",
+    "breakingValuePattern":  "breaking",
+    "devCompletionField":  "customfield_10450",
+    "mustNeededLabel":  "Must-Needed",
+    "approvalLabel":  "readyForGrooming",
+    "architects":  [
+                       "Sachin Manore"
+                   ],
+    "stuckDays":  1,
+    "workedNotLoggedDays":  2,
+    "newTicketHours":  24,
+    "moveGapDays":  3,
+    "maxMoves":  3,
+    "excludeStatuses":  [
+                            "RFT",
+                            "RFT-HotFix"
+                        ],
+    "backlogStatuses":  [
+                            "Backlog",
+                            "Future",
+                            "Parking lot",
+                            "Deferred",
+                            "Needs Design",
+                            "Watch",
+                            "On Deck"
+                        ],
+    "blockedStatuses":  [
+                            "On Hold",
+                            "Blocked",
+                            "Waiting On Customer",
+                            "Waiting for customer",
+                            "Pending with A/c Manager",
+                            "Awaiting for Clarification",
+                            "Pending"
+                        ],
+    "notStartedStatuses":  [
+                               "Open",
+                               "To Do",
+                               "Ready for Dev",
+                               "Ready for Development",
+                               "Selected for Development",
+                               "Reopened"
+                           ],
+    "releaseWindowDays":  90,
+    "criticalPriorities":  [
+                               "Blocker",
+                               "Critical",
+                               "Highest"
+                           ],
+    "stages":  [
+                   {
+                       "name":  "Backlog",
+                       "statuses":  [
+                                        "Backlog",
+                                        "Open",
+                                        "To Do",
+                                        "Future",
+                                        "Parking lot",
+                                        "Deferred",
+                                        "Needs Design",
+                                        "Watch",
+                                        "On Deck"
+                                    ]
+                   },
+                   {
+                       "name":  "Ready for dev",
+                       "statuses":  [
+                                        "Ready for Dev",
+                                        "Ready for Development",
+                                        "Selected for Development",
+                                        "Analysis",
+                                        "Feedback",
+                                        "Awaiting for Clarification",
+                                        "Reopened"
+                                    ]
+                   },
+                   {
+                       "name":  "In development",
+                       "statuses":  [
+                                        "Dev In Progress",
+                                        "Dev In Progress-HotFix",
+                                        "In Progress",
+                                        "Work in progress"
+                                    ]
+                   },
+                   {
+                       "name":  "Code review",
+                       "statuses":  [
+                                        "Code Review",
+                                        "Code Review-HotFix",
+                                        "IN REVIEW",
+                                        "Under review",
+                                        "Final Review",
+                                        "Ready for Review",
+                                        "Dev Done"
+                                    ]
+                   },
+                   {
+                       "name":  "QA",
+                       "statuses":  [
+                                        "Available For QA",
+                                        "Ready for Testing",
+                                        "QA In Progress",
+                                        "QA In Progress-HotFix",
+                                        "StageDev In Progress"
+                                    ]
+                   },
+                   {
+                       "name":  "QA done",
+                       "statuses":  [
+                                        "QA Done",
+                                        "QA Done-HotFix",
+                                        "StageDev Done"
+                                    ]
+                   },
+                   {
+                       "name":  "RFT",
+                       "statuses":  [
+                                        "RFT",
+                                        "RFT-HotFix",
+                                        "RFT ON HOT FIX",
+                                        "RFT on Stage",
+                                        "RFT On Stage"
+                                    ]
+                   },
+                   {
+                       "name":  "Verified",
+                       "statuses":  [
+                                        "Verified on the Stage",
+                                        "VERIFIED ON HOT FIX",
+                                        "Stage In Progress",
+                                        "Ready For UAT"
+                                    ]
+                   },
+                   {
+                       "name":  "Ready to deploy",
+                       "statuses":  [
+                                        "Ready for Deployment",
+                                        "Ready For Production",
+                                        "Production In Progress",
+                                        "Pending Release"
+                                    ]
+                   },
+                   {
+                       "name":  "On production",
+                       "statuses":  [
+                                        "Available on Production"
+                                    ]
+                   },
+                   {
+                       "name":  "Done",
+                       "statuses":  [
+                                        "Done",
+                                        "Closed",
+                                        "Resolved"
+                                    ]
+                   }
+               ],
+    "assignStatuses":  [
+                           "Backlog",
+                           "Ready for Dev"
+                       ],
+    "tagsField":  "customfield_10092",
+    "newDevTypes":  [
+                        "Story",
+                        "Task",
+                        "Sub-task"
+                    ],
+    "newDevReadyStatus":  "Ready for Dev",
+    "assignMaxQueueDays":  8,
+    "assignTargetDays":  3,
+    "sprintAnchor":  {
+                         "version":  "10.14.6.0",
+                         "start":  "2026-10-22",
+                         "days":  14
+                     },
+    "customerPods":  [
+                         "POD_Search",
+                         "POD_Commerce Connector",
+                         "POD_Import \u0026 Export",
+                         "POD_Accounts \u0026 Users",
+                         "POD_PIM",
+                         "POD_Customization Framework",
+                         "POD_Reports"
+                     ],
+    "replyCc":  [
+                    {
+                        "name":  "Mukul Chaudhari",
+                        "accountId":  "<ATLASSIAN_ACCOUNT_ID>"
+                    }
+                ],
+    "replyCcEscalation":  [
+                              {
+                                  "name":  "Anup Gaherwar",
+                                  "accountId":  "<ATLASSIAN_ACCOUNT_ID>"
+                              },
+                              {
+                                  "name":  "Anupam Thakre",
+                                  "accountId":  "<ATLASSIAN_ACCOUNT_ID>"
+                              }
+                          ],
+    "assignCandidateRoles":  "Developer|Tech Lead|Lead",
+    "assignExcludeRoles":  "^(BA|Architect|Associate Architect)$",
+    "bugIssueTypes":  [
+                          "Bug",
+                          "Defect"
+                      ],
+    "storyParentTypes":  [
+                             "Story",
+                             "Task"
+                         ],
+    "boardId":  7097,
+    "velocityDays":  62,
+    "statusQuestions":  {
+                            "In Progress":  "This sits in Ready for Dev on the board. Are you working on it? If yes, move it to Dev In Progress. If not, move it back.",
+                            "IN REVIEW":  "This sits in Analysis on the board. Is it still in analysis, or is it a code review? If it is a review, move it to Code Review.",
+                            "Ready for Deployment":  "This sits in Ready for Dev on the board. Is it ready to deploy, or ready to develop? Move it to the right status."
+                        },
+    "ignoreIssueTypes":  [
+                             "Idea"
+                         ],
+    "teamHours":  {
+                      "start":  "11:00",
+                      "end":  "20:00"
+                  },
+    "boxMinutes":  {
+                       "analysis":  60,
+                       "review":  120,
+                       "bug":  240
+                   },
+    "clockPauseStatuses":  [
+                               "On Hold"
+                           ],
+    "postDevStatuses":  [
+                            "Available For QA",
+                            "RFT",
+                            "RFT-HotFix",
+                            "RFT ON HOT FIX",
+                            "RFT on Stage",
+                            "RFT On Stage",
+                            "Ready for Testing",
+                            "QA In Progress",
+                            "QA In Progress-HotFix",
+                            "QA Done",
+                            "QA Done-HotFix",
+                            "Verified on the Stage",
+                            "VERIFIED ON HOT FIX",
+                            "Stage In Progress",
+                            "On Stage",
+                            "Available on Production",
+                            "Done",
+                            "Rejected"
+                        ],
+    "nudgeStatuses":  [
+                          "Available For QA",
+                          "RFT",
+                          "RFT-HotFix"
+                      ],
+    "preDevStatuses":  [
+                           "Backlog",
+                           "Open",
+                           "To Do",
+                           "Reopened",
+                           "Ready for Dev",
+                           "Ready for Development",
+                           "Selected for Development",
+                           "Ready for Deployment",
+                           "Future",
+                           "Parking lot",
+                           "Deferred"
+                       ],
+    "boxRoles":  "^(Developer|Tech Lead|Lead \u0026 Architect)$",
+    "componentLeads":  {
+                           "POD_Accounts \u0026 Users":  "Dhanshree Jawade",
+                           "POD_PIM":  "Rohan Daware",
+                           "POD_Customization Framework":  "Rohan Daware",
+                           "POD_Search":  "Harshal Wanare",
+                           "POD_Commerce Connector":  "Harshal Wanare",
+                           "POD_Import \u0026 Export":  "Harshal Wanare",
+                           "POD_Reports":  "Harshal Wanare"
+                       },
+    "prStatuses":  [
+                       "Code Review",
+                       "Code Review-HotFix",
+                       "Final Review",
+                       "IN REVIEW",
+                       "Available For QA",
+                       "Dev In Progress",
+                       "Dev In Progress-HotFix",
+                       "In Progress",
+                       "RFT",
+                       "RFT-HotFix",
+                       "RFT on Stage",
+                       "RFT ON HOT FIX"
+                   ],
+    "prRecentDays":  14,
+    "pageUrl":  "https://claude.ai/artifact/KXxo8E1xTL9Ro3QoiLYops",
+    "teamPageUrl":  "https://claude.ai/artifact/VfMonZeNvq8v9b4vLEMBgB",
+    "extraStaff":  [
+                       "Mukul Chaudhari"
+                   ],
+    "quietWorkingDays":  2,
+    "releaseCadence":  {
+                           "sprintDays":  14,
+                           "sprintRule":  "Every 2 weeks",
+                           "hotfixRule":  "Needs a release date (any weekday) and must not be overdue",
+                           "decided":  "2026-10-29"
+                       },"standup":{"ready":{"Tech Rocket":"10:30","Tech Bridge":"10:45","DB Team":"10:45"},"cutoff":"11:00","absent":"11:30","minForward":1,"velocityExempt":["Architect","Associate Architect","BA","Tech Lead","Lead & Architect"],"dayStart":"11:00","dayEnd":"20:00","lunch":["14:00","15:00"],"teams":["Tech Rocket","Tech Bridge","DB Team"]},"leaveHours":8,"stageTargets":{"Code review":1,"Ready for dev":1,"In development":3,"QA":1}}

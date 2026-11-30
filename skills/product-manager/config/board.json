@@ -1,0 +1,90 @@
+﻿{
+    "boardId":  7097,
+    "name":  "Development Sprint Board",
+    "generated":  "2026-11-30T18:33:03",
+    "columns":  [
+                    {
+                        "name":  "Backlog",
+                        "statuses":  [
+                                         "Backlog",
+                                         "Open",
+                                         "To Do"
+                                     ]
+                    },
+                    {
+                        "name":  "Reopened",
+                        "statuses":  [
+                                         "Reopened"
+                                     ]
+                    },
+                    {
+                        "name":  "Analysis",
+                        "statuses":  [
+                                         "IN REVIEW",
+                                         "Analysis"
+                                     ]
+                    },
+                    {
+                        "name":  "ON HOLD",
+                        "statuses":  [
+                                         "On Hold",
+                                         "Feedback"
+                                     ]
+                    },
+                    {
+                        "name":  "Ready For Dev",
+                        "statuses":  [
+                                         "Ready for Dev",
+                                         "In Progress",
+                                         "Ready for Deployment"
+                                     ]
+                    },
+                    {
+                        "name":  "Dev In Progress",
+                        "statuses":  [
+                                         "Dev In Progress",
+                                         "Dev In Progress-HotFix"
+                                     ]
+                    },
+                    {
+                        "name":  "Code Review",
+                        "statuses":  [
+                                         "Code Review-HotFix",
+                                         "Final Review",
+                                         "Code Review"
+                                     ]
+                    },
+                    {
+                        "name":  "Available For QA",
+                        "statuses":  [
+                                         "Available For QA"
+                                     ]
+                    },
+                    {
+                        "name":  "RFT",
+                        "statuses":  [
+                                         "Ready for Testing",
+                                         "Verified on the Stage",
+                                         "RFT ON HOT FIX",
+                                         "QA In Progress-HotFix",
+                                         "Stage In Progress",
+                                         "RFT on Stage",
+                                         "QA Done-HotFix",
+                                         "Available on Production",
+                                         "QA Done",
+                                         "VERIFIED ON HOT FIX",
+                                         "QA In Progress",
+                                         "On Stage",
+                                         "RFT",
+                                         "RFT-HotFix"
+                                     ]
+                    },
+                    {
+                        "name":  "Done",
+                        "statuses":  [
+                                         "Rejected",
+                                         "Done"
+                                     ]
+                    }
+                ]
+}

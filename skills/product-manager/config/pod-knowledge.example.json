@@ -1,0 +1,107 @@
+{
+    "source":  "POD Area Definition.xlsx, 10XCommunication \u003e Product Management \u003e Program Governance (SharePoint). Read 2026-10-28; the workbook was last modified 2026-09-23. Only the seven focus components are kept here.",
+    "pods":  {
+                 "POD_Accounts \u0026 Users":  {
+                                                   "team":  "Tech Bridge",
+                                                   "kind":  "Functional",
+                                                   "architect":  "Sachin Manore",
+                                                   "ba":  "Ankur Gattuwar",
+                                                   "po":  "Amruta Pardeshi",
+                                                   "leads":  [
+                                                                 "Dhanshree Jawade"
+                                                             ],
+                                                   "areas":  "Roles and permissions, user activity logs, impersonation, user addresses (shipping, billing), profile based shipping, taxes, catalog and payment (limited to association), account and user imports and reports.",
+                                                   "keywords":  "account|user|role|permission|impersonat|address|approval|profile|login|password|mfa|2fa"
+                                               },
+                 "POD_PIM":  {
+                                 "team":  "Tech Bridge",
+                                 "kind":  "Functional",
+                                 "architect":  "Sachin Manore",
+                                 "ba":  "Ankur Gattuwar",
+                                 "po":  "Amruta Pardeshi",
+                                 "leads":  [
+                                               "Rohan Daware"
+                                           ],
+                                 "areas":  "PIM up to publish and published product APIs, inventory, PDP, PIM imports and reports.",
+                                 "keywords":  "pim|product|catalog|inventory|pdp|brand|categor|attribute|bundle|grouped|configurable"
+                             },
+                 "POD_Customization Framework":  {
+                                                     "team":  "Tech Bridge",
+                                                     "kind":  "Architectural",
+                                                     "architect":  "Sachin Manore",
+                                                     "ba":  "Ankur Gattuwar",
+                                                     "po":  "Amruta Pardeshi",
+                                                     "leads":  [
+                                                                   "Rohan Daware"
+                                                               ],
+                                                     "areas":  "Events framework, webhooks framework, GraphQL framework, custom API SDK.",
+                                                     "keywords":  "webhook|graphql|sdk|customiz|event framework|events framework"
+                                                 },
+                 "POD_Search":  {
+                                    "team":  "Tech Rocket",
+                                    "kind":  "Functional",
+                                    "architect":  "Harshal Wanare",
+                                    "ba":  "Humaira Ferriere",
+                                    "po":  "Amruta Pardeshi",
+                                    "leads":  [
+                                                  "Harshal Wanare"
+                                              ],
+                                    "areas":  "PLP, search page, search pagination and sorting, facets, search reports, typeahead, CMS search, search imports and reports.",
+                                    "keywords":  "search|elastic|facet|typeahead|plp|synonym|boost|bury|index"
+                                },
+                 "POD_Commerce Connector":  {
+                                                "team":  "Tech Rocket",
+                                                "kind":  "Functional",
+                                                "architect":  "Harshal Wanare",
+                                                "ba":  "Humaira Ferriere",
+                                                "po":  "Amruta Pardeshi",
+                                                "leads":  [
+                                                              "Harshal Wanare"
+                                                          ],
+                                                "areas":  "Legacy ERP connector, related imports and reports.",
+                                                "keywords":  "erp|connector|sap|dynamics|netsuite"
+                                            },
+                 "POD_Import \u0026 Export":  {
+                                                  "team":  "Tech Catalyst per the Module Owner sheet; Bright Bytes per Sheet3",
+                                                  "kind":  "Architectural",
+                                                  "architect":  "Akash Kulkarni",
+                                                  "altArchitect":  "Komal S Bisen",
+                                                  "ba":  "Humaira Ferriere",
+                                                  "po":  "Payal Kumbalwar (Module Owner sheet)",
+                                                  "leads":  [
+                                                                "Harshal Wanare"
+                                                            ],
+                                                  "uncertain":  "The two sheets disagree on the architect (Akash Kulkarni or Komal Bisen) and the product owner. Current lead is Harshal Wanare from pm.json. Ask Amruta before tagging.",
+                                                  "areas":  "Import and export framework (architectural). A functional POD fixes its own import issues, for example an Account import issue belongs to Accounts, not to Import/Export.",
+                                                  "keywords":  "import|export|data exchange|csv|feed"
+                                              },
+                 "POD_Reports":  {
+                                     "team":  "Bright Bytes (Sheet3)",
+                                     "kind":  "Architectural",
+                                     "architect":  "Komal S Bisen",
+                                     "ba":  "Humaira Ferriere",
+                                     "po":  "Mukul Chaudhari",
+                                     "leads":  [
+                                                   "Harshal Wanare"
+                                               ],
+                                     "uncertain":  "Sheet lists Reporting under Komal (architect), Humaira (BA), Mukul (PO). The lead comes from pm.json (Harshal Wanare). Confirm with Amruta.",
+                                     "areas":  "Reporting: architecture, approach, library and SQL patterns.",
+                                     "keywords":  "report|dashboard|audit log|power ?bi"
+                                 }
+             },
+    "rules":  [
+                  "Functional PODs fix their own tickets unless the fix needs an architectural change or a common change that affects several PODs.",
+                  "A ticket about Publish that affects several PODs (for example a publish progress bar for PIM or CMS) goes to the architectural POD for DB and Publish, not to one functional POD.",
+                  "Each module plans bandwidth for hotfixes, Q and A and customer tickets and follows the customer ticket SLA.",
+                  "Architects approve architecture, practices, frameworks, libraries and integrations. Development is owned by the module team."
+              ],
+    "accountIds":  {
+                       "Akash Kulkarni":  "<ATLASSIAN_ACCOUNT_ID>",
+                       "Komal S Bisen":  "<ATLASSIAN_ACCOUNT_ID>",
+                       "Mangesh Patle":  "<ATLASSIAN_ACCOUNT_ID>",
+                       "Kapil Kimtani":  "<ATLASSIAN_ACCOUNT_ID>",
+                       "Payal Kumbalwar":  "<ATLASSIAN_ACCOUNT_ID>"
+                   },
+    "otherPeople":  "Mangesh Patle is the Release Manager (TechForge) and also owns API design, third party upgrades and DevOps (Pegasus). Out of scope for now: Stores, OMS, DAM, CMS, Marketing, Shipping, Taxes, Payments, Security and other PODs.",
+    "outOfScope":  "promotion|coupon|voucher|bogo|x-if-y|cart|checkout|quote|order|payment|gateway|cybersource|tax|shipping|github|branch rules|microservice|hosting|host two|devops|timing|stored proc|sqlqueryraw|regression|release execution|claude|agent|restore .* db|dev db"
+}

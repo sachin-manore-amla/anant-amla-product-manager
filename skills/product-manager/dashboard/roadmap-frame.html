@@ -1,0 +1,514 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z10 Product Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top bar (filters + section menu), then Overview, Hours, Work plan, People, Pipeline, Teams.
+   Everything about one person opens in a single side panel docked on the right, from any section. */
+:root{
+  --bg:#f5f6f8;--surface:#ffffff;--surface-2:#f0f2f5;--fg:#1c2230;--muted:#626b7d;--faint:#8a92a3;--line:#e2e5eb;
+  --accent:#3554b8;--accent-soft:#e3e8f8;
+  --good:#22744a;--good-soft:#e0f0e6;--warn:#9a6110;--warn-soft:#f7ecd8;--bad:#b0372c;--bad-soft:#f7e0dd;
+  --b-new:#3554b8;--b-bug:#7495de;--b-disc:#7b5cc4;--b-doc:#a993dc;--b-demo:#22897e;--b-stand:#d9742b;--b-meet:#e2a446;
+  --b-sup:#bf9a1f;--b-build:#86745f;--b-train:#5f9e48;--b-org:#9aa0ab;--b-infra:#b8352a;--b-other:#c7cbd3;--b-proj:#c9578a;--b-unacc:#eab0aa;
+  --font-display:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151c;--surface:#1a1f29;--surface-2:#222835;--fg:#e6e9f0;--muted:#a0a8b8;--faint:#7b8394;--line:#2d3443;
+  --accent:#8ea6f0;--accent-soft:#263255;
+  --good:#5cc48a;--good-soft:#1c3628;--warn:#e7b25c;--warn-soft:#3b301c;--bad:#f0837a;--bad-soft:#42221f;
+  --b-new:#7d99ec;--b-bug:#a9bdf2;--b-disc:#a88de6;--b-doc:#c9b8ef;--b-demo:#4fbcae;--b-stand:#ee9455;--b-meet:#f0bf6c;
+  --b-sup:#d8b84a;--b-build:#ad9b85;--b-train:#86c06f;--b-org:#7d8492;--b-infra:#f0837a;--b-other:#4f5666;--b-proj:#e381ad;--b-unacc:#74403b;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c;--surface:#1a1f29;--surface-2:#222835;--fg:#e6e9f0;--muted:#a0a8b8;--faint:#7b8394;--line:#2d3443;
+  --accent:#8ea6f0;--accent-soft:#263255;
+  --good:#5cc48a;--good-soft:#1c3628;--warn:#e7b25c;--warn-soft:#3b301c;--bad:#f0837a;--bad-soft:#42221f;
+  --b-new:#7d99ec;--b-bug:#a9bdf2;--b-disc:#a88de6;--b-doc:#c9b8ef;--b-demo:#4fbcae;--b-stand:#ee9455;--b-meet:#f0bf6c;
+  --b-sup:#d8b84a;--b-build:#ad9b85;--b-train:#86c06f;--b-org:#7d8492;--b-infra:#f0837a;--b-other:#4f5666;--b-proj:#e381ad;--b-unacc:#74403b;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 var(--font-body);margin:0}
+.page{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:0 56px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:600}
+h3{font-size:14px;font-weight:600}
+.sub{color:var(--muted);font-size:13px}
+.faint{color:var(--faint);font-size:12px}
+.num,.mono{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:600}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1 * clamp(16px,3vw,32px));padding:12px clamp(16px,3vw,32px) 0}
+.tb-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.tb-title{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tb-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px;font-size:13px}
+select.ctl{padding-right:28px;cursor:pointer}
+input.ctl[type="search"]{width:170px}
+.customrange{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.customrange[hidden]{display:none}
+.applybtn{height:34px;border:0;border-radius:8px;background:var(--accent);color:var(--surface);padding:0 14px;font-weight:500;cursor:pointer}
+.tb-meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:6px}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.nav a{font-size:13px;color:var(--muted);padding:8px 12px 10px;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{text-decoration:none;color:var(--fg)}
+.nav a.on{color:var(--fg);border-bottom-color:var(--accent)}
+section[id]{scroll-margin-top:150px}
+.pill{display:inline-block;font:500 12px var(--font-data);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.good{background:var(--good-soft)}.pill.warn{background:var(--warn-soft)}.pill.bad{background:var(--bad-soft)}
+
+/* Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.panel-head{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.intro{margin:-4px 0 14px;max-width:90ch}
+.callout{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:13px}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.tablewrap{overflow-x:auto}
+
+/* Tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .big{font-family:var(--font-data);font-size:24px;font-weight:500;line-height:1.15}
+.tile .meter{height:4px;border-radius:2px;background:var(--surface-2);position:relative;overflow:hidden;margin:2px 0}
+.tile .meter i{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.tile .meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--fg);opacity:.5}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+svg text{fill:var(--faint);font-family:var(--font-data);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.stack{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--surface-2);min-width:110px}
+.stack span{display:block;height:100%}
+.stack.tall{height:18px;border-radius:4px}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+table.t tr:last-child td{border-bottom:0}
+table.t .r{text-align:right}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+
+/* Hours grid */
+.hgrid{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px}
+.hgrid th{font:500 11px var(--font-data);color:var(--faint);text-align:center;padding:2px 0;white-space:nowrap}
+.hgrid th.nm{text-align:left}
+.hgrid td.nm{white-space:nowrap;padding-right:8px}
+.namebtn{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.namebtn b{font-weight:500;font-size:13px}
+.namebtn span{font-size:11px;color:var(--faint)}
+.namebtn:hover b,.namebtn[aria-pressed="true"] b{color:var(--accent)}
+.namebtn:focus-visible{outline:2px solid var(--accent)}
+.hgrid td.c{padding:0}
+.cell{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;width:100%;min-width:40px;padding:5px 5px 6px;border-radius:6px;cursor:pointer;background:var(--surface-2);border:1px solid transparent}
+.cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cell[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cell .v{font:500 12px var(--font-data);text-align:center}
+.cell .mini{display:flex;height:4px;border-radius:2px;overflow:hidden;background:var(--surface)}
+.cell .mini i{display:block;height:100%}
+.cell.good{background:var(--good-soft)}.cell.warn{background:var(--warn-soft)}.cell.bad{background:var(--bad-soft)}
+.cell.leave{background:repeating-linear-gradient(135deg,var(--surface-2) 0 5px,var(--surface) 5px 10px);cursor:default;color:var(--faint)}
+.hgrid td.tot{font:500 12px var(--font-data);text-align:right;padding-left:8px;white-space:nowrap}
+
+/* Work plan list: one person = two lines (what they're doing / how it's going) */
+.wp-head,.wp-top,.wp-bot{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,1.3fr) minmax(0,1.5fr) minmax(130px,.9fr);gap:8px 20px}
+.wp-head{padding:0 12px 8px;border-bottom:1px solid var(--line)}
+.wp-head span{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.wp{padding:14px 12px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.wp:hover{background:var(--surface-2)}
+.wp[aria-expanded="true"]{background:var(--accent-soft)}
+.wp-bot{margin-top:10px}
+.cap{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.l1{font-size:13px;line-height:1.4}
+.l2{font-size:12px;color:var(--muted);line-height:1.4}
+.l3{font-size:12px;color:var(--faint);line-height:1.4}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{display:block;font-weight:600;font-size:14px}
+.who span{font-size:12px;color:var(--faint)}
+.tkline{display:flex;gap:6px;align-items:baseline;margin-top:4px}
+.tkline a{font-family:var(--font-data);font-size:12.5px}
+.lanechip{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:4px;white-space:nowrap;line-height:17px}
+.lane-bug{background:var(--bad-soft);color:var(--bad)}.lane-dev{background:var(--accent-soft);color:var(--accent)}
+.lanemix{display:flex;height:5px;border-radius:2px;overflow:hidden;background:var(--surface-2);width:110px;margin-top:6px}
+.lanemix i{display:block;height:100%}
+.impr{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);max-width:220px}
+.impr.hot{color:var(--warn)}
+@media (max-width:860px){.wp-head{display:none}.wp-top,.wp-bot{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.wp-top,.wp-bot{grid-template-columns:1fr}}
+
+/* People table */
+table.people{min-width:860px}
+.prow{cursor:pointer}
+.prow:hover td{background:var(--surface-2)}
+.prow[aria-expanded="true"] td{background:var(--accent-soft)}
+th button.sort{all:unset;cursor:pointer}
+th button.sort:focus-visible{outline:2px solid var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11px;padding:1px 7px;border-radius:5px;background:var(--surface-2);color:var(--fg);white-space:nowrap}
+.chip.s3{background:var(--bad-soft);color:var(--bad)}.chip.s2{background:var(--warn-soft);color:var(--warn)}
+
+/* Pipeline */
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px}
+.stage[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.stage .n{font:500 24px var(--font-data)}
+.stage.hot .n{color:var(--warn)}
+details.how{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+details.how summary{cursor:pointer;font-weight:600;font-size:14px}
+details.how div{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* Person side panel */
+.scrim{position:fixed;inset:0;background:rgba(15,20,30,.18);z-index:30}
+.scrim[hidden],.drawer[hidden]{display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:40;background:var(--surface);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.dr-head{padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 0;border-bottom:1px solid var(--line)}
+.dr-id{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0}
+.xbtn{all:unset;cursor:pointer;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px;line-height:1}
+.xbtn:hover{background:var(--surface-2)}
+.xbtn:focus-visible{outline:2px solid var(--accent)}
+.dr-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 4px;font-size:13px;color:var(--muted)}
+.dr-stats b{font-family:var(--font-data);font-weight:500;color:var(--fg)}
+.dtabs{display:flex;gap:2px;overflow-x:auto;margin-top:8px}
+.dtabs button{all:unset;cursor:pointer;font-size:13px;color:var(--muted);padding:8px 12px 10px;border-bottom:2px solid transparent;white-space:nowrap}
+.dtabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.dtabs button:focus-visible{outline:2px solid var(--accent)}
+.dr-body{padding:16px 20px calc(env(safe-area-inset-bottom,0px) + 28px);overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.daynav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.navbtn{height:30px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 10px;cursor:pointer;font-size:13px}
+.daysum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.daysum div{background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.daysum b{display:block;font-family:var(--font-data);font-weight:500;font-size:16px}
+.flags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.flags li{background:var(--surface-2);border-radius:8px;padding:8px 10px;font-size:13px;border-left:3px solid var(--faint)}
+.flags li.s3{border-left-color:var(--bad)}.flags li.s2{border-left-color:var(--warn)}
+.flags li b{display:block}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg button{all:unset;cursor:pointer;font-size:12.5px;color:var(--muted);border-radius:6px;padding:4px 10px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button:focus-visible{outline:2px solid var(--accent)}
+.gantt{display:grid;gap:3px;font-size:11px;min-width:520px}
+.gantt .gh{font:500 10px var(--font-data);color:var(--faint);text-align:center;white-space:nowrap}
+.gantt .gl{grid-column:1;font:500 11px var(--font-data);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.gantt .gb{height:12px;border-radius:3px;align-self:center}
+.gantt .gb.bug{background:var(--bad)}.gantt .gb.dev{background:var(--accent)}
+.gantt .gb.cont{opacity:.5}
+.gantt .gfree{height:12px;border-radius:3px;align-self:center;border:1px dashed var(--good)}
+.vel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vel > div{background:var(--surface-2);border-radius:10px;padding:12px}
+.vel b.big{font-family:var(--font-data);font-size:22px;font-weight:500}
+.hrow{cursor:pointer}.hrow:hover td{background:var(--surface-2)}
+
+/* KPI info */
+.tile-h{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ibtn{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);color:var(--faint);font:600 11px/16px var(--font-body);text-align:center;flex-shrink:0}
+.ibtn:hover,.ibtn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.ibtn:focus-visible{outline:2px solid var(--accent)}
+.tinfo{margin-top:6px;padding:8px 10px;background:var(--surface-2);border-radius:8px;font-size:12px;line-height:1.5;color:var(--fg)}
+.tinfo[hidden]{display:none}
+.tinfo .f{font-family:var(--font-data);font-size:11.5px;display:block;margin:2px 0 4px}
+.tinfo .src{color:var(--faint);display:block;margin-top:4px}
+
+/* View switch + product roadmap */
+.viewwrap{display:flex;flex-direction:column;gap:22px}
+.viewsw{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin-bottom:10px}
+.viewsw button{all:unset;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);border-radius:7px;padding:6px 14px}
+.viewsw button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.viewsw button:focus-visible{outline:2px solid var(--accent)}
+table.hu{min-width:1080px}
+table.hu td.n{font-family:var(--font-data);text-align:right;white-space:nowrap}
+table.hu tr.sub td{background:var(--surface-2);font-weight:600}
+table.hu .mbar{display:flex;height:12px;width:220px;border-radius:3px;overflow:hidden;border:1px dashed var(--faint)}
+table.hu .mbar i{display:block;height:100%}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--surface-2);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:2px 4px 4px}
+.col-h b{font-size:13px}
+.col.now{background:var(--accent-soft)}
+.col.late{background:var(--bad-soft)}
+.rcard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:5px}
+.rcard:hover{border-color:var(--accent)}
+.rcard:focus-visible{outline:2px solid var(--accent)}
+.rc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rc-sum{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kchip{font-size:10.5px;padding:0 6px;border-radius:4px;line-height:17px;background:var(--surface-2);color:var(--muted)}
+.kchip.k-Epic{background:var(--accent-soft);color:var(--accent)}.kchip.k-Theme{background:var(--warn-soft);color:var(--warn)}
+.stg{font-size:10.5px;padding:0 6px;border-radius:999px;line-height:17px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.stg.s-Inbuild{border-color:var(--accent);color:var(--accent)}.stg.s-InQA{border-color:var(--good);color:var(--good)}.stg.s-Shipped{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.stg.s-POC,.stg.s-Brainstorming,.stg.s-Approved{border-color:var(--warn);color:var(--warn)}
+.prog{height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}.prog i{display:block;height:100%;background:var(--good)}
+.rc-meta{font-size:11.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:2px 8px}
+.funnel7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.funnel7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{all:unset;cursor:pointer;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--muted);background:var(--surface)}
+.fchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.fchips button:focus-visible{outline:2px solid var(--accent)}
+.why{font-size:10.5px;padding:0 6px;border-radius:4px;line-height:17px;margin-right:3px;white-space:nowrap;background:var(--surface-2);color:var(--muted)}
+.why.w-Blocker,.why.w-Critical{background:var(--bad-soft);color:var(--bad)}.why.w-Security{background:var(--warn-soft);color:var(--warn)}.why.w-Customer{background:var(--accent-soft);color:var(--accent)}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.health > div{background:var(--surface-2);border-radius:10px;padding:12px}
+.health b.big{font-family:var(--font-data);font-size:22px;font-weight:500;display:block}
+@media (prefers-reduced-motion:no-preference){.drawer{animation:slidein .18s ease-out}@keyframes slidein{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}}
+
+/* Overrides: match the Anant manager page palette and fonts */
+:root{--bg:#f5f6f8;--surface:#ffffff;--surface-2:#eef0f4;--fg:#16202e;--muted:#556070;--faint:#8a94a3;--line:#e3e7ed;--accent:#3340b8;--accent-soft:#e9ebfb;
+  --font-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-data:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--surface:#171e28;--surface-2:#222b38;--fg:#e8edf4;--muted:#a4aebb;--faint:#748093;--line:#252e3b;--accent:#a0a9ff;--accent-soft:#232a57}}
+:root[data-theme="dark"]{--bg:#0f141b;--surface:#171e28;--surface-2:#222b38;--fg:#e8edf4;--muted:#a4aebb;--faint:#748093;--line:#252e3b;--accent:#a0a9ff;--accent-soft:#232a57}
+.page{padding-top:0}.topbar{top:0}.viewwrap{display:flex;flex-direction:column;gap:22px}
+</style></head><body><div class="page">
+  <header class="topbar" id="topbar">
+    <div class="tb-row">
+      <div class="tb-title"><span class="eyebrow">Tech Bridge &middot; Tech Rocket &middot; Intent to Impact</span><h1>Z10 Product Roadmap</h1></div>
+      <div class="tb-controls">
+        <select id="rmTeam" class="ctl" aria-label="Team"></select>
+        <select id="rmComp" class="ctl" aria-label="Component"></select>
+        <select id="rmSrc" class="ctl" aria-label="Source"></select>
+        <select id="rmMember" class="ctl" aria-label="Team member"></select>
+        <input type="search" id="rmFind" class="ctl" placeholder="Search features and fixes" aria-label="Search features and fixes">
+      </div>
+    </div>
+    <div class="tb-meta"><span class="sub" id="roadMeta"></span></div>
+    <nav class="nav" id="roadNav" aria-label="Roadmap sections"><a href="#rm-quarters" data-sec="rm-quarters">By quarter</a><a href="#rm-pipeline" data-sec="rm-pipeline">Idea to impact</a><a href="#rm-fixes" data-sec="rm-fixes">Major fixes</a><a href="#rm-releases" data-sec="rm-releases">Releases</a><a href="#rm-health" data-sec="rm-health">Data health</a></nav>
+  </header>
+  <div id="roadView" class="viewwrap">
+    <div class="tiles" id="rmTiles" aria-label="Roadmap summary"></div>
+    <section class="panel" id="rm-q1"><div class="panel-head"><h2>Q1 2027</h2><span class="faint">Every Jira ticket with the label <b>Q1-2027</b>, by team. Team comes from the POD component on the ticket. Select a key to open it in Jira.</span></div><div id="rmQ1"></div></section>
+    <section class="panel" id="rm-quarters"><div class="panel-head"><h2>Features by quarter</h2><span class="faint">Epics, and stories not under an epic. Quarter = release date of the fix version (calendar quarters). Select a card for details.</span></div><div class="board" id="rmBoard"></div></section>
+    <section class="panel" id="rm-pipeline"><div class="panel-head"><h2>Idea to impact</h2><span class="faint">Brainstorming = label "Brainstorm" &middot; POC = Source "POC" &middot; Approved = POC Outcome "Go" (Vivek Gupta)</span></div><div class="funnel7" id="rmFunnel"></div><div id="rmStageList" style="margin-top:14px"></div></section>
+    <section class="panel" id="rm-fixes"><div class="panel-head"><h2>Major fixes</h2><span class="faint">Bugs and defects: Blocker or Critical priority, labelled Must-Needed or Security, or Source = Customer</span></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="fchips" id="rmFixChips"></div><label class="sub" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="rmFixShipped"> Include fixed in the last 120 days</label></div><div id="rmFixes"></div></section>
+    <section class="panel" id="rm-releases"><div class="panel-head"><h2>Releases</h2><span class="faint">Z10 fix versions with roadmap items or a release date. Releases without a date can't be placed in a quarter.</span></div><div class="tablewrap" id="rmReleases"></div></section>
+    <section class="panel" id="rm-health"><div class="panel-head"><h2>Data health</h2><span class="faint">What to clean up in Jira so the roadmap is complete. Links open the matching tickets in Jira.</span></div><div class="health" id="rmHealth"></div></section>
+    <details class="how"><summary>How the roadmap is built</summary><div id="rmHow"></div></details>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drName" hidden><div class="dr-head" id="drHead"></div><div class="dr-body" id="drBody"></div></aside>
+<script>window.RMDATA=/*__RMDATA__*/null;</script>
+<script>
+(function(){
+  const D = window.RMDATA || {};
+  const arr = v => v == null ? [] : (Array.isArray(v) ? v : [v]);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const r1 = x => Math.round((+x || 0) * 10) / 10;
+  const $ = id => document.getElementById(id);
+  const link = k => `<a href="${D.baseUrl}/browse/${esc(k)}" target="_blank" rel="noopener">${esc(k)}</a>`;
+  const short = s => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+  const state = {member:'All', drawer:null};
+  let lastFocus = null;
+  function closeDrawer(){ featureOpen = null; $('drawer').hidden = true; $('scrim').hidden = true; if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+  $('scrim').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeDrawer(); });  function tile(label, big, sub, opts){
+    opts = opts || {};
+    const meter = opts.meter != null ? `<div class="meter"><i style="width:${Math.min(100, opts.meter)}%;background:var(--${opts.tone === 'good' ? 'good' : opts.tone === 'warn' ? 'warn' : opts.tone === 'bad' ? 'bad' : 'accent'})"></i>${opts.mark != null ? `<b style="left:calc(${Math.min(100, opts.mark)}% - 1px)"></b>` : ''}</div>` : '';
+    const id = 'i-' + String(label).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+    const info = opts.info ? `<div class="tinfo" id="${id}" ${infoOpen.has(id) ? '' : 'hidden'}>${opts.info}</div>` : '';
+    const ib = opts.info ? `<button type="button" class="ibtn" aria-label="How ${esc(String(label).replace(/<[^>]+>/g, ''))} is calculated" aria-controls="${id}" aria-expanded="${infoOpen.has(id)}">i</button>` : '';
+    return `<div class="tile"><div class="tile-h"><span class="eyebrow">${label}</span>${ib}</div><span class="big">${big}</span>${meter}<span class="sub ${opts.subTone || ''}">${sub}</span>${info}</div>`;
+  }
+  const infoOpen = new Set();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.ibtn'); if (!b) return;
+    const id = b.getAttribute('aria-controls'), box = $(id); if (!box) return;
+    const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', String(open));
+    if (open) infoOpen.add(id); else infoOpen.delete(id);
+  });
+  // ---- Product roadmap ----
+  const RM = D.roadmap || null;
+  const RM_TODAY = (() => { const x = new Date(Date.now() + 330 * 60000); return x.getUTCFullYear() + '-' + String(x.getUTCMonth() + 1).padStart(2, '0') + '-' + String(x.getUTCDate()).padStart(2, '0'); })();
+  let featureOpen = null;
+  const MY_TEAMS = Object.keys(D.teamComponents || {});
+  const people = arr(D.people).map(n => ({name:n}));
+  const rm = {team:'mine', comp:'All', src:'All', q:'', stage:null, why:'All', shipped:false, more:{}};
+  try { const s = JSON.parse(localStorage.getItem('z10road') || '{}'); ['team','comp','src','why'].forEach(k => { if (s[k]) rm[k] = s[k]; }); } catch (e) {}
+  const rmSave = () => { try { localStorage.setItem('z10road', JSON.stringify({team:rm.team, comp:rm.comp, src:rm.src, why:rm.why})); } catch (e) {} };
+  const qNum = q => { const m = /^(\d{4}) Q(\d)$/.exec(q || ''); return m ? (+m[1]) * 4 + (+m[2]) - 1 : null; };
+  const qName = n => `${Math.floor(n / 4)} Q${n % 4 + 1}`;
+  const qRange = q => { const n = qNum(q); if (n == null) return ''; const y = Math.floor(n / 4), s = (n % 4) * 3; const mo = i => new Date(Date.UTC(y, s + i, 1)).toLocaleDateString('en-GB', {month:'short', timeZone:'UTC'}); return `${mo(0)}–${mo(2)} ${y}`; };
+  const STAGES7 = ['Brainstorming','POC','Approved','Planned','In build','In QA','Shipped'];
+  const stgCls = s => 's-' + String(s).replace(/\s+/g, '');
+  function rmOK(it){
+    const ts = arr(it.teams);
+    if (rm.team === 'mine' && !ts.some(t => MY_TEAMS.indexOf(t) >= 0)) return false;
+    if (rm.team !== 'mine' && rm.team !== 'all' && ts.indexOf(rm.team) < 0) return false;
+    if (rm.comp !== 'All' && arr(it.components).indexOf(rm.comp) < 0) return false;
+    if (rm.src !== 'All' && (it.source || '(none)') !== rm.src) return false;
+    if (state.member !== 'All' && it.assignee !== state.member && !arr(it.children).some(c => c.assignee === state.member)) return false;
+    if (rm.q && [it.key, it.summary, it.assignee, it.release, it.customer, arr(it.labels).join(' '), arr(it.components).join(' ')].join(' ').toLowerCase().indexOf(rm.q) < 0) return false;
+    return true;
+  }
+  function bucketOf(it){
+    const cur = qNum(RM.currentQuarter);
+    if (it.statusCat === 'done') return 'Shipped';
+    const n = qNum(it.quarter);
+    if (n == null) return 'Unscheduled';
+    if (it.releaseDate && it.releaseDate < RM_TODAY) return 'Overdue';
+    if (n <= cur + 3) return it.quarter;
+    return 'Later';
+  }
+  function renderRoadTop(){
+    if (!RM) return;
+    const teams = [['mine','My teams (' + MY_TEAMS.join(', ') + ')'],['all','All of Z10']].concat(MY_TEAMS.map(t => [t, t])).concat([['Other','Other components']]);
+    $('rmTeam').innerHTML = teams.map(([k, l]) => `<option value="${esc(k)}"${rm.team === k ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    const comps = ['All'].concat(arr(RM.components));
+    $('rmComp').innerHTML = comps.map(c => `<option value="${esc(c)}"${rm.comp === c ? ' selected' : ''}>${c === 'All' ? 'All components' : esc(c)}</option>`).join('');
+    const srcs = ['All'].concat(Array.from(new Set(arr(RM.features).concat(arr(RM.fixes)).map(x => x.source || '(none)'))).sort());
+    $('rmSrc').innerHTML = srcs.map(s => `<option value="${esc(s)}"${rm.src === s ? ' selected' : ''}>${s === 'All' ? 'All sources' : 'Source: ' + esc(s)}</option>`).join('');
+    $('rmMember').innerHTML = ['All'].concat(people.map(p => p.name).sort()).map(n => `<option value="${esc(n)}"${state.member === n ? ' selected' : ''}>${n === 'All' ? 'All members' : esc(n)}</option>`).join('');
+    const g = new Date(String(RM.generated) + '+05:30');
+    $('roadMeta').innerHTML = `Roadmap data <b class="mono">${esc(g.toLocaleString('en-GB', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))} IST</b> · current quarter <b>${esc(RM.currentQuarter)}</b> (${esc(qRange(RM.currentQuarter))})`;
+  }
+  function rcard(it){
+    const pctDone = it.childTotal ? Math.round(100 * it.childDone / it.childTotal) : null;
+    return `<button type="button" class="rcard" data-fkey="${esc(it.key)}">
+      <div class="rc-top"><span class="kchip k-${esc(it.kind)}">${esc(it.kind)}</span><span class="mono" style="font-size:12px;color:var(--accent)">${esc(it.key)}</span><span class="stg ${stgCls(it.stage)}">${esc(it.stage)}</span></div>
+      <div class="rc-sum">${esc(it.summary)}</div>
+      ${pctDone != null ? `<div class="prog"><i style="width:${pctDone}%"></i></div><div class="rc-meta"><span>${it.childDone}/${it.childTotal} done${it.childActive ? ' · ' + it.childActive + ' in progress' : ''}</span>${it.remainingH ? `<span>${r1(it.remainingH)}h left</span>` : ''}</div>` : ''}
+      <div class="rc-meta"><span>${it.release ? esc(it.release) + (it.releaseDate ? ' · ' + esc(short(it.releaseDate)) : ' · date not set') : 'No release'}</span><span>${esc(arr(it.teams).join(', '))}</span>${it.source ? `<span>${esc(it.source)}</span>` : ''}</div>
+    </button>`;
+  }
+  function renderRoadTiles(F, X){
+    const cur = RM.currentQuarter, nxt = qName(qNum(cur) + 1);
+    const open = F.filter(f => f.statusCat !== 'done' && f.kind !== 'Theme');
+    const cnt = b => open.filter(f => bucketOf(f) === b).length;
+    const ideas = open.filter(f => ['Brainstorming','POC','Approved'].indexOf(f.stage) >= 0).length;
+    const xo = X.filter(x => x.statusCat !== 'done');
+    const t = (label, big, sub, tone, info) => tile(label, big, sub, {subTone: tone, info: info + '<span class="src">Source: Jira ticket fields (type, status, fix version and its release date, labels, Source, POC Outcome, priority), not worklogs. Filters at the top apply.</span>'});
+    const base = 'Counts open Epics, and Stories that are not under an epic (stories under an epic roll up into it). ';
+    const ib = open.filter(f => f.stage === 'In build' || f.stage === 'In QA');
+    const nB = open.filter(f => f.stage === 'Brainstorming').length, nP = open.filter(f => f.stage === 'POC').length, nA = open.filter(f => f.stage === 'Approved').length;
+    const uNo = open.filter(f => bucketOf(f) === 'Unscheduled' && !f.release).length, uUd = cnt('Unscheduled') - uNo;
+    const w = k => xo.filter(x => arr(x.why).indexOf(k) >= 0).length;
+    $('rmTiles').innerHTML = [
+      t(`This quarter · ${esc(cur)}`, cnt(cur), `features planned for ${esc(qRange(cur))}`, '', `<span class="f">Count of open features with a release date from today to the end of ${esc(qRange(cur))} = ${cnt(cur)}</span>${base}Release date = the fix version's release date in Jira; an epic without its own fix version takes the latest dated release among its child tickets.`),
+      t(`Next quarter · ${esc(nxt)}`, cnt(nxt), esc(qRange(nxt)), '', `<span class="f">Count of open features whose release date is in ${esc(qRange(nxt))} = ${cnt(nxt)}</span>${base}`),
+      t('Overdue', cnt('Overdue'), 'open, release date already passed', cnt('Overdue') ? 'bad' : 'good', `<span class="f">Count of open features whose release date is before today (${esc(short(RM_TODAY))}) = ${cnt('Overdue')}</span>${base}Either the release slipped and the item wasn't moved, or the release happened without it.`),
+      t('In build', ib.length, 'in development or QA', '', `<span class="f">In build ${ib.filter(f => f.stage === 'In build').length} + In QA ${ib.filter(f => f.stage === 'In QA').length} = ${ib.length}</span>${base}In build = a development status (In Progress, Dev In Progress, Code Review…, not Analysis or On Hold) or any child ticket in progress. In QA = QA, RFT, stage or deploy statuses.`),
+      t('Ideas and POCs', ideas, 'brainstorming, POC or approved', '', `<span class="f">Brainstorming ${nB} + POC ${nP} + Approved ${nA} = ${ideas}</span>${base}Brainstorming = label "Brainstorm". POC = Source "POC". Approved = POC Outcome "Go" (sign-off by Vivek Gupta). Items already in build are counted under In build instead.`),
+      t('Unscheduled', cnt('Unscheduled'), 'no dated release yet', cnt('Unscheduled') ? 'warn' : '', `<span class="f">No fix version ${uNo} + fix version without a release date ${uUd} = ${cnt('Unscheduled')}</span>${base}Set release dates on the versions in Jira to move these into quarters.`),
+      t('Major fixes open', xo.length, `${xo.filter(x => x.priority === 'Blocker' || x.priority === 'Critical').length} Blocker/Critical · ${w('Customer')} customer`, xo.length ? 'warn' : 'good', `<span class="f">Open Bugs and Defects matching any rule = ${xo.length}</span>Blocker ${w('Blocker')} · Critical ${w('Critical')} · label Must-Needed ${w('Must-Needed')} · label Security ${w('Security')} · Source Customer ${w('Customer')}. A bug can match several rules but is counted once in the total.`)
+    ].join('');
+  }
+  function renderBoard(F){
+    const cur = qNum(RM.currentQuarter);
+    const cols = [['Shipped', `Shipped, last ${RM.shippedDays} days`, '']].concat([['Overdue', 'Overdue', 'late']]).concat([0, 1, 2, 3].map(i => [qName(cur + i), qName(cur + i) + ' · ' + qRange(qName(cur + i)), i === 0 ? 'now' : ''])).concat([['Later', 'Later', ''], ['Unscheduled', 'Unscheduled', '']]);
+    const by = {}; F.forEach(f => { const b = bucketOf(f); (by[b] = by[b] || []).push(f); });
+    const order = (a, b) => (b.childActive || 0) - (a.childActive || 0) || ((a.releaseDate || '9') < (b.releaseDate || '9') ? -1 : 1);
+    $('rmBoard').innerHTML = cols.map(([k, label, cls]) => {
+      const list = (by[k] || []).sort(order); const lim = rm.more[k] ? list.length : 25;
+      return `<div class="col ${cls}"><div class="col-h"><b>${esc(label)}</b><span class="mono faint">${list.length}</span></div>
+        ${list.slice(0, lim).map(rcard).join('') || '<p class="faint" style="padding:4px">Nothing here.</p>'}
+        ${list.length > lim ? `<button type="button" class="btn" data-more="${esc(k)}">Show all ${list.length}</button>` : ''}</div>`;
+    }).join('');
+  }
+  function renderRoadPipeline(F){
+    const by = {}; F.forEach(f => (by[f.stage] = by[f.stage] || []).push(f));
+    const subs = {Brainstorming:'label Brainstorm', POC:'Source POC', Approved:'POC Outcome Go', Planned:'in a dated release', 'In build':'development', 'In QA':'testing', Shipped:`last ${RM.shippedDays} days`};
+    $('rmFunnel').innerHTML = STAGES7.map(s => `<button type="button" class="stage" aria-pressed="${rm.stage === s}" data-rstage="${esc(s)}"><span class="eyebrow">${esc(s)}</span><span class="n">${(by[s] || []).length}</span><span class="faint">${esc(subs[s])}</span></button>`).join('')
+      + `<div class="faint" style="grid-column:1/-1">Backlog (not yet in any stage above): ${(by['Backlog'] || []).length}</div>`;
+    const sel = rm.stage ? (by[rm.stage] || []) : [];
+    $('rmStageList').innerHTML = rm.stage ? (sel.length ? `<div class="tablewrap"><table class="t"><thead><tr><th>Feature</th><th>Status</th><th>Release</th><th>Quarter</th><th>Team</th><th>Source</th><th>Owner</th></tr></thead><tbody>${sel.slice(0, 150).map(f => `<tr class="hrow" data-fkey="${esc(f.key)}" tabindex="0"><td><span class="kchip k-${esc(f.kind)}">${esc(f.kind)}</span> ${esc(f.key)} ${esc(f.summary)}</td><td>${esc(f.status)}</td><td class="mono">${esc(f.release || '–')}</td><td>${esc(bucketOf(f))}</td><td>${esc(arr(f.teams).join(', '))}</td><td>${esc(f.source || '–')}</td><td>${esc(f.assignee)}</td></tr>`).join('')}</tbody></table></div>${sel.length > 150 ? `<p class="faint">Showing 150 of ${sel.length}.</p>` : ''}` : '<p class="empty">Nothing at this stage.</p>') : '<p class="faint">Select a stage to list its features.</p>';
+  }
+  function renderFixes(X){
+    const whys = ['All','Blocker','Critical','Must-Needed','Security','Customer'];
+    $('rmFixChips').innerHTML = whys.map(w => `<button type="button" aria-pressed="${rm.why === w}" data-why="${esc(w)}">${esc(w)} <span class="mono">${(w === 'All' ? X : X.filter(x => arr(x.why).indexOf(w) >= 0)).filter(x => rm.shipped || x.statusCat !== 'done').length}</span></button>`).join('');
+    const list = X.filter(x => (rm.shipped || x.statusCat !== 'done') && (rm.why === 'All' || arr(x.why).indexOf(rm.why) >= 0));
+    const order = ['Overdue', qName(qNum(RM.currentQuarter)), qName(qNum(RM.currentQuarter) + 1), qName(qNum(RM.currentQuarter) + 2), qName(qNum(RM.currentQuarter) + 3), 'Later', 'Unscheduled', 'Shipped'];
+    const by = {}; list.forEach(x => (by[bucketOf(x)] = by[bucketOf(x)] || []).push(x));
+    const prio = {Blocker:0, Critical:1, High:2, Medium:3, Low:4};
+    $('rmFixes').innerHTML = order.filter(k => by[k]).map(k => `<h3 style="margin:14px 0 6px">${esc(k)}${qNum(k) != null ? ' · ' + esc(qRange(k)) : ''} <span class="mono faint">${by[k].length}</span></h3>
+      <div class="tablewrap"><table class="t"><thead><tr><th>Why</th><th>Bug</th><th>Customer</th><th>Status</th><th>Assignee</th><th>Release</th><th class="r">Age</th></tr></thead><tbody>${by[k].sort((a, b) => (prio[a.priority] ?? 9) - (prio[b.priority] ?? 9) || b.ageDays - a.ageDays).slice(0, 120).map(x => `<tr class="hrow" data-fkey="${esc(x.key)}" tabindex="0"><td>${arr(x.why).map(w => `<span class="why w-${esc(w)}">${esc(w)}</span>`).join('')}</td><td><span class="mono">${esc(x.key)}</span> ${esc(x.summary)}</td><td>${esc(x.customer || '–')}</td><td>${esc(x.status)}</td><td>${esc(x.assignee)}</td><td class="mono">${esc(x.release || '–')}</td><td class="r num">${x.ageDays}d</td></tr>`).join('')}</tbody></table></div>${by[k].length > 120 ? `<p class="faint">Showing 120 of ${by[k].length}.</p>` : ''}`).join('') || '<p class="empty">No major fixes match these filters.</p>';
+  }
+  function renderReleases(F, X){
+    const rel = arr(RM.releases).slice().sort((a, b) => (a.releaseDate || '9999') < (b.releaseDate || '9999') ? -1 : 1);
+    const cnt = (v, L) => L.filter(x => arr(x.fixVersions).indexOf(v) >= 0 || x.release === v).length;
+    $('rmReleases').innerHTML = `<table class="t"><thead><tr><th>Release</th><th>Release date</th><th>Quarter</th><th class="r">Features</th><th class="r">Major fixes</th><th class="r">Open items</th><th>Status</th></tr></thead><tbody>${rel.map(v => `<tr><td class="mono">${esc(v.name)}</td><td>${v.releaseDate ? esc(short(v.releaseDate)) + ' ' + v.releaseDate.slice(0, 4) : '<span class="warn">date not set</span>'}</td><td>${esc(v.quarter)}</td><td class="r num">${cnt(v.name, F)}</td><td class="r num">${cnt(v.name, X)}</td><td class="r num">${v.open}</td><td>${v.released ? '<span class="pill good">released</span>' : (v.releaseDate && v.releaseDate < new Date().toISOString().slice(0, 10) ? '<span class="pill bad">past date</span>' : '<span class="faint">upcoming</span>')}</td></tr>`).join('')}</tbody></table>`;
+  }
+  function renderHealth(){
+    const h = RM.health || {};
+    const jira = jql => `${D.baseUrl}/issues/?jql=${encodeURIComponent(jql)}`;
+    const card = (n, label, sub, jql) => `<div><b class="big ${n ? 'warn' : 'good'}">${n}</b><div>${label}</div><div class="faint">${sub}</div>${jql && n ? `<a href="${jira(jql)}" target="_blank" rel="noopener" style="font-size:12px">Open in Jira &#8599;</a>` : ''}</div>`;
+    $('rmHealth').innerHTML = [
+      card(h.storiesWithoutEpic || 0, 'Stories without an epic', 'Link them to an epic so they roll up into a feature.', `project = ${RM.project} AND issuetype = Story AND parent is EMPTY AND statusCategory != Done`),
+      card(h.featuresNoRelease || 0, 'Features with no release', 'Add a fix version so they get a quarter.', `project = ${RM.project} AND issuetype in (Epic, Story) AND fixVersion is EMPTY AND statusCategory != Done`),
+      card(h.featuresUndatedRelease || 0, 'Features in an undated release', 'Set release dates on the versions below.', ''),
+      card(arr(h.undatedVersions).length, 'Releases without a date', arr(h.undatedVersions).slice(0, 14).join(', ') + (arr(h.undatedVersions).length > 14 ? '…' : ''), ''),
+      card(h.epicsWithoutChildren || 0, 'Epics with no child tickets', 'Break them into stories so progress can be tracked.', ''),
+      card(h.pocWithoutOutcome || 0, 'POCs waiting for a decision', 'Source POC without POC Outcome "Go".', `project = ${RM.project} AND cf[10080] = POC AND statusCategory != Done`)
+    ].join('');
+  }
+  function renderQ1(){
+    const Q = D.q1, box = $('rmQ1'); if (!box) return;
+    if (!Q || !arr(Q.items).length) { box.innerHTML = '<p class="empty">' + (Q ? 'No Jira ticket has the label ' + esc(Q.label) + '.' : 'Q1 2027 data is not available yet. It appears after the next refresh.') + '</p>'; return; }
+    const byKey = {}; arr(Q.items).forEach(i => byKey[i.key] = i);
+    const pr = {Blocker:0, Critical:1, High:2, Medium:3, Low:4};
+    const tone = s => /done|closed|released|verified/i.test(s) ? 'good' : /backlog|ready for dev|open|analysis/i.test(s) ? '' : 'warn';
+    const types = {}; arr(Q.items).forEach(i => types[i.type] = (types[i.type] || 0) + 1);
+    const head = `<div class="faint" style="margin-bottom:10px"><b>${arr(Q.items).length}</b> tickets with the label ${esc(Q.label)} (${Object.keys(types).map(k => `${types[k]} ${esc(k)}`).join(', ')}). Updated ${esc(String(Q.generated || '').replace('T', ' ').slice(0, 16))}. <a href="${D.baseUrl}/issues/?jql=${encodeURIComponent(Q.jql)}" target="_blank" rel="noopener">Open all in Jira</a></div>`;
+    box.innerHTML = head + arr(Q.groups).map(g => {
+      const rows = arr(g.keys).map(k => byKey[k]).filter(Boolean).sort((a, b) => (pr[a.priority] ?? 9) - (pr[b.priority] ?? 9) || a.key.localeCompare(b.key));
+      return `<h3 style="margin:14px 0 6px">${esc(g.team)} <span class="mono faint">${rows.length}</span></h3>
+      <div class="tablewrap"><table class="t"><thead><tr><th>Ticket</th><th>Type</th><th>Status</th><th>Priority</th><th>Component</th><th>Fix version</th><th>Assignee</th><th>Parent</th></tr></thead><tbody>${rows.map(x => `<tr><td>${link(x.key)} ${esc(x.summary)}</td><td>${esc(x.type)}</td><td>${esc(x.status)}</td><td>${esc(x.priority || '–')}</td><td>${esc(arr(x.components).join(', ') || '–')}</td><td class="mono">${esc(arr(x.versions).join(', ') || '–')}</td><td>${esc(x.assignee || 'Unassigned')}</td><td>${x.parent ? link(x.parent.key) + ' ' + esc(x.parent.summary) : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+    }).join('');
+  }  function renderRoad(){
+    if (!RM) { $('roadView').innerHTML = '<p class="empty">Roadmap data is not available yet. It appears after the next refresh.</p>'; return; }
+    renderRoadTop();
+    const F = arr(RM.features).filter(rmOK).filter(f => f.kind !== 'Theme' || rm.team === 'all' || true);
+    const X = arr(RM.fixes).filter(rmOK);
+    renderRoadTiles(F, X); renderBoard(F); renderRoadPipeline(F); renderFixes(X); renderReleases(F, X); renderHealth(); renderQ1();
+    $('rmFixShipped').checked = rm.shipped;
+    $('rmHow').innerHTML = ['Feature = an Epic, or a Story that is not under an epic. Stories under an epic roll up into it (progress = child tickets done ÷ total). Initiatives appear as themes.',
+      'Quarter = release date of the fix version, in calendar quarters. An epic without its own fix version takes the latest dated release of its child tickets. No dated release = Unscheduled; a release date in the past on an open item = Overdue.',
+      'Stage: Shipped (done) → In QA (QA, RFT, deploy statuses) → In build (in progress, or child tickets in progress) → Brainstorming (label "Brainstorm") → POC (Source "POC") → Approved (POC Outcome "Go") → Planned (dated release) → otherwise Backlog.',
+      `Major fixes = Bug or Defect with priority Blocker or Critical, labelled Must-Needed or Security, or Source = Customer. Open, plus fixed in the last ${RM.shippedDays} days when ticked.`,
+      'Team = from the components (POD) on the ticket; anything outside your teams\' PODs is "Other".'].map(t => `<div>${esc(t)}</div>`).join('');
+  }
+  function openFeature(key, from){
+    const it = arr(RM && RM.features).concat(arr(RM && RM.fixes)).find(x => x.key === key); if (!it) return;
+    if (from) lastFocus = from;
+    state.drawer = null; featureOpen = key;
+    $('drawer').hidden = false; $('scrim').hidden = false;
+    const row = (k, v) => v ? `<span>${k} <b>${v}</b></span>` : '';
+    $('drHead').innerHTML = `<div class="dr-id"><div style="min-width:0"><div class="rc-top"><span class="kchip k-${esc(it.kind || 'Bug')}">${esc(it.kind || it.type)}</span><span class="mono">${esc(it.key)}</span><span class="stg ${stgCls(it.stage)}">${esc(it.stage)}</span>${arr(it.why).map(w => `<span class="why w-${esc(w)}">${esc(w)}</span>`).join('')}</div><h2 id="drName" style="font-size:17px;margin-top:6px">${esc(it.summary)}</h2></div><button type="button" class="xbtn" id="drClose" aria-label="Close">&times;</button></div>
+      <div class="dr-stats">${row('Status', esc(it.status))}${row('Release', esc(it.release || 'none') + (it.releaseDate ? ' · ' + esc(short(it.releaseDate)) : it.release ? ' · date not set' : ''))}${row('Quarter', esc(bucketOf(it)))}${row('Owner', esc(it.assignee))}</div>
+      <div class="dr-stats" style="margin-top:0">${row('Team', esc(arr(it.teams).join(', ')))}${row('Source', esc(it.source || '–'))}${it.pocOutcome ? row('POC outcome', esc(it.pocOutcome)) : ''}${it.customer ? row('Customer', esc(it.customer)) : ''}</div>
+      <div style="padding:6px 0 12px"><a href="${esc(it.url)}" target="_blank" rel="noopener">Open in Jira &#8599;</a></div>`;
+    $('drClose').addEventListener('click', closeDrawer);
+    const kids = arr(it.children);
+    $('drBody').innerHTML = `${it.childTotal ? `<div class="daysum"><div><span class="faint">Done</span><b>${it.childDone}/${it.childTotal}</b></div><div><span class="faint">In progress</span><b>${it.childActive}</b></div><div><span class="faint">Estimate</span><b>${r1(it.estH)}h</b></div><div><span class="faint">Remaining</span><b>${r1(it.remainingH)}h</b></div></div><div class="prog" style="height:6px"><i style="width:${Math.round(100 * it.childDone / it.childTotal)}%"></i></div>` : ''}
+      <div class="sub">${arr(it.components).length ? 'Components: ' + esc(arr(it.components).join(', ')) : 'No component set'}${arr(it.labels).length ? ' · Labels: ' + esc(arr(it.labels).join(', ')) : ''}${it.fixVersions && arr(it.fixVersions).length ? ' · Fix versions: ' + esc(arr(it.fixVersions).join(', ')) : ''}</div>
+      <div class="sub">Created ${esc(it.created || '')}${it.resolved ? ' · resolved ' + esc(it.resolved) : ''}${it.ageDays != null ? ' · ' + it.ageDays + ' days old' : ''}${it.loggedH ? ' · ' + r1(it.loggedH) + 'h logged' : ''}</div>
+      ${kids.length ? `<div><h3 style="margin-bottom:6px">Child tickets (${kids.length})</h3><div class="tablewrap"><table class="t"><thead><tr><th>Ticket</th><th>Status</th><th>Owner</th><th>Release</th></tr></thead><tbody>${kids.sort((a, b) => (a.statusCat === 'done') - (b.statusCat === 'done')).map(c => `<tr><td>${link(c.key)} <span class="faint">${esc(c.type)}</span><div class="sub">${esc(c.summary)}</div></td><td>${c.statusCat === 'done' ? '<span class="pill good">' + esc(c.status) + '</span>' : esc(c.status)}</td><td>${esc(c.assignee)}</td><td class="mono">${esc(c.release || '–')}</td></tr>`).join('')}</tbody></table></div></div>` : (it.kind === 'Epic' ? '<p class="empty">This epic has no child tickets yet.</p>' : '')}`;
+    $('drBody').scrollTop = 0; $('drClose').focus();
+  }
+  // Roadmap events
+  $('rmTeam').addEventListener('change', e => { rm.team = e.target.value; rmSave(); renderRoad(); });
+  $('rmComp').addEventListener('change', e => { rm.comp = e.target.value; rmSave(); renderRoad(); });
+  $('rmSrc').addEventListener('change', e => { rm.src = e.target.value; rmSave(); renderRoad(); });
+  $('rmMember').addEventListener('change', e => { state.member = e.target.value; renderRoad(); });
+  $('rmFind').addEventListener('input', e => { rm.q = e.target.value.trim().toLowerCase(); renderRoad(); });
+  $('rmFixShipped').addEventListener('change', e => { rm.shipped = e.target.checked; renderRoad(); });
+  $('roadView').addEventListener('click', e => {
+    const mo = e.target.closest('[data-more]'); if (mo) { rm.more[mo.dataset.more] = true; renderRoad(); return; }
+    const st = e.target.closest('[data-rstage]'); if (st) { rm.stage = rm.stage === st.dataset.rstage ? null : st.dataset.rstage; renderRoad(); return; }
+    const wy = e.target.closest('[data-why]'); if (wy) { rm.why = wy.dataset.why; rmSave(); renderRoad(); return; }
+    const fk = e.target.closest('[data-fkey]'); if (fk) { if (e.target.closest('a')) return; openFeature(fk.dataset.fkey, fk); }
+  });
+  $('roadView').addEventListener('keydown', e => { const fk = e.target.closest('tr[data-fkey]'); if (fk && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFeature(fk.dataset.fkey, fk); } });
+  renderRoad();
+  const secs = ['rm-quarters','rm-pipeline','rm-fixes','rm-releases','rm-health'];
+  const onScroll = () => { let cur = secs[0]; secs.forEach(s => { const el = $(s); if (el && el.getBoundingClientRect().top < 170) cur = s; }); document.querySelectorAll('#roadNav a').forEach(a => a.classList.toggle('on', a.dataset.sec === cur)); };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  try { const th = parent.document.documentElement.getAttribute('data-theme'); if (th) document.documentElement.setAttribute('data-theme', th); } catch (e) {}
+})();
+</script></body></html>

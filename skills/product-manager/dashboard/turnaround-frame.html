@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticket turnaround: Dev Start to QA Closure</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2330;--mut:#667085;--line:#e3e6ec;--acc:#2f6fdf;--good:#1f9d6b;--bad:#d33f49;--warn:#d9a21b}
+@media(prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1a1f28;--ink:#e8ebf0;--mut:#9aa3b2;--line:#2b323e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 2px}.sub{color:var(--mut);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.kpi .v{font-size:24px;font-weight:700}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:right;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}th:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}td:first-child{text-align:left;white-space:nowrap}
+tr.tm td{background:rgba(47,111,223,.07);font-weight:600}tr.ov td{background:rgba(47,111,223,.13);font-weight:700}tr.cp td:first-child{padding-left:26px;font-weight:400}
+a.cell{color:var(--ink);text-decoration:none;display:inline-block}a.cell b{font-size:14px;border-bottom:1px dotted var(--mut)}a.cell:hover b{color:var(--acc);border-color:var(--acc)}
+.m{display:block;color:var(--mut);font-size:11px;white-space:nowrap}.dash{color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.seg button{border:0;background:none;color:var(--mut);padding:6px 12px;font:600 12px system-ui;cursor:pointer;border-right:1px solid var(--line)}.seg button:last-child{border:0}.seg button.on{background:var(--ink);color:var(--card)}
+.note{font-size:12px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+ul.t{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:12.5px}ul.t li{margin:3px 0}
+.fl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.lab{font-size:12px;color:var(--mut);font-weight:600}
+</style></head><body><div class="wrap">
+<h1>Ticket turnaround: Dev Start to QA Closure</h1>
+<div class="sub" id="sub"></div>
+<div class="kpis" id="kpis"></div>
+<div class="fl"><span class="lab">Show</span><div class="seg" id="metric"><button class="on" data-m="mean">Average</button><button data-m="median">Median</button></div>
+<span class="lab">Unit</span><div class="seg" id="unit"><button class="on" data-u="wd">Working days</button><button data-u="cd">Calendar days</button></div>
+<span class="lab">Type</span><div class="seg" id="ty"><button class="on" data-t="all">All</button><button data-t="Story">Story</button><button data-t="Task">Task</button><button data-t="Bug">Bug</button><button data-t="Defect">Defect</button></div></div>
+<div class="card"><h2>Overall, by sub-team, and by component inside each sub-team</h2>
+<div class="sub">Each cell: the average (or median) turnaround, with the other statistic and the number of tickets beneath. Click a number to open exactly those tickets in Jira (needs Jira sign-in). Month = month of QA closure.</div>
+<div class="tw"><table id="tbl"></table></div>
+<div class="note" id="mnote"></div></div>
+<div class="card"><h2>How this is counted</h2><ul class="t" id="how"></ul></div>
+<div class="card"><h2>Tickets that could not be measured</h2><div class="sub">They are not in any number above. Click a count to see them in Jira.</div><div class="tw"><table id="skip"></table></div></div>
+</div>
+<script>window.TADATA=/*__TADATA__*/null;</script>
+<script>
+const DATA=window.TADATA||{rows:[],skipped:{},today:'',generated:'',baseUrl:'',hours:'',hoursPerDay:9};
+(function(){
+const R=DATA.rows,S={m:'mean',u:'wd',t:'all'},$=id=>document.getElementById(id);
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const cur=DATA.today.slice(0,7);
+const months=[...new Set(R.map(r=>r.ym))].sort();
+const full=months.filter(m=>m<cur).slice(-6),part=months.filter(m=>m>=cur);
+const cols=full.concat(part);
+const ml=m=>MN[+m.slice(5,7)-1]+' '+m.slice(0,4)+(m>=cur?' (to date)':'');
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+const jql=ks=>'project = Z10 AND key IN ('+ks.join(',')+') ORDER BY key';
+function cell(rows){const td=el('td');if(!rows.length){td.appendChild(el('span','dash','–'));return td}
+ const v=rows.map(r=>r[S.u]),a=el('a','cell');a.href=DATA.baseUrl+'/issues/?jql='+encodeURIComponent(jql(rows.map(r=>r.k)));a.target='_blank';a.rel='noopener';a.title='Open these '+rows.length+' tickets in Jira';
+ const main=S.m==='mean'?mean(v):med(v),other=S.m==='mean'?med(v):mean(v);
+ a.appendChild(el('b','',f1(main)));a.appendChild(el('span','m',(S.m==='mean'?'median ':'avg ')+f1(other)+' · '+rows.length+(rows.length===1?' ticket':' tickets')));td.appendChild(a);return td}
+const base=()=>R.filter(r=>S.t==='all'||r.ty===S.t);
+function row(label,cls,rows){const tr=el('tr',cls);tr.appendChild(el('td','',label));
+ cols.forEach(m=>tr.appendChild(cell(rows.filter(r=>r.ym===m))));
+ tr.appendChild(cell(rows.filter(r=>full.indexOf(r.ym)>=0)));return tr}
+function draw(){const rows=base(),t=$('tbl');t.replaceChildren();
+ const th=el('thead'),hr=el('tr');hr.appendChild(el('th','','Sub-team / component'));cols.forEach(m=>hr.appendChild(el('th','',ml(m))));hr.appendChild(el('th','','Full months ('+full.length+')'));th.appendChild(hr);t.appendChild(th);
+ const tb=el('tbody');tb.appendChild(row('Overall: Znode team','ov',rows));
+ ['Tech Bridge','Tech Rocket','DB Team','Both'].forEach(tm=>{const tr=rows.filter(r=>r.tm===tm);if(!tr.length)return;tb.appendChild(row(tm,'tm',tr));
+  const cs={};tr.forEach(r=>{(r.cm.length?r.cm:['(no component)']).forEach(c=>{(cs[c]=cs[c]||[]).push(r)})});
+  Object.keys(cs).sort((a,b)=>cs[b].length-cs[a].length||a.localeCompare(b)).forEach(c=>tb.appendChild(row(c.replace('POD_',''),'cp',cs[c])))});
+ t.appendChild(tb);
+ $('mnote').textContent='A ticket with two components is counted in each, so component rows can add up to more than their sub-team. Sub-team totals and Overall count every ticket once.';
+ const all=base(),fr=all.filter(r=>full.indexOf(r.ym)>=0),v=fr.map(r=>r[S.u]);
+ const k=$('kpis');k.replaceChildren();
+ [['Tickets measured',all.length,'Dev Start to QA Done, '+(cols.length?ml(cols[0])+' to '+ml(cols[cols.length-1]):'')],['Average, '+full.length+' full months',v.length?f1(mean(v))+' d':'–',S.u==='wd'?'working days':'calendar days'],['Median, '+full.length+' full months',v.length?f1(med(v))+' d':'–','half of tickets are faster'],['Slowest 10%',v.length?f1(v.slice().sort((a,b)=>a-b)[Math.floor(v.length*0.9)])+' d':'–','90th percentile']].forEach(x=>{const d=el('div','kpi');d.appendChild(el('div','l',x[0]));d.appendChild(el('div','v',String(x[1])));d.appendChild(el('div','sub',x[2]));k.appendChild(d)})}
+function btns(id,attr,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset[attr];document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));draw()})}
+btns('metric','m','m');btns('unit','u','u');btns('ty','t','t');
+$('sub').textContent='Znode team (Tech Bridge, Tech Rocket, DB Team) · Jira project Z10 · data as of '+DATA.generated.replace('T',' ').slice(0,16)+' IST · '+DATA.rows.length+' tickets measured';
+const how=['Start = the first time a ticket entered Dev In Progress. End = the first time it entered QA Done (QA Done-HotFix counts), even if it was reopened afterwards.',
+ 'Month = the month of the end date (IST). The last column is the average over the full months only; the current month is shown separately because it is incomplete.',
+ 'Working days = working time between start and end (Monday to Friday, '+DATA.hours+' IST, holidays skipped) divided by '+DATA.hoursPerDay+' hours. Calendar days are shown if you switch the unit.',
+ 'Tickets = Story, Task, Bug and Defect. Sub-tasks are not counted on their own. Rejected, Duplicate, Obsolete and Cannot Reproduce tickets are left out.',
+ 'Sub-team = the team of the developer, the last developer-role owner before QA Done (QA, product and lead BA owners are skipped). Tickets by developers outside the three teams are left out.',
+ 'Component = every component on the ticket except ZLMC. Includes review, QA waiting and any rework before the first QA Done.'];
+how.forEach(h=>$('how').appendChild(el('li','',h)));
+const sk=$('skip');const sh=el('thead'),sr=el('tr');sr.appendChild(el('th','','Reason'));sr.appendChild(el('th','','Tickets'));sh.appendChild(sr);sk.appendChild(sh);const sb=el('tbody');
+Object.keys(DATA.skipped).forEach(k2=>{const ks=DATA.skipped[k2],tr=el('tr');tr.appendChild(el('td','',k2));const td=el('td');if(ks.length){const a=el('a','cell');a.href=DATA.baseUrl+'/issues/?jql='+encodeURIComponent(jql(ks));a.target='_blank';a.rel='noopener';a.appendChild(el('b','',String(ks.length)));td.appendChild(a)}else td.appendChild(el('span','dash','0'));tr.appendChild(td);sb.appendChild(tr)});sk.appendChild(sb);
+draw();
+})();
+</script></body></html>

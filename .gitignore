@@ -17,3 +17,4 @@ web/.vercel/
 web/node_modules/
 .secrets/
 skills/team-utilization/
+SECRET/

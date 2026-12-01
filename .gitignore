@@ -10,3 +10,10 @@ config/mine-seen.json
 config/mukul-style.json
 product-manager.html
 team-plan.html
+
+# Team site
+web/data/
+web/.vercel/
+web/node_modules/
+.secrets/
+skills/team-utilization/

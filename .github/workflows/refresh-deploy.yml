@@ -1,0 +1,140 @@
+name: Refresh Jira data and deploy team site
+
+# Times are UTC. IST = UTC + 5:30.
+#  03:50 UTC (09:20 IST)  weekdays   flow  : ticket flow history + pull request status (slow pulls)
+#  04:35 UTC (10:05 IST)  weekdays   daily : full refresh
+#  05:30-14:30 UTC (11:00-20:00 IST) hourly, weekdays : hourly board refresh
+on:
+  schedule:
+    - cron: '50 3 * * 1-5'
+    - cron: '35 4 * * 1-5'
+    - cron: '30 5-14 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'What to refresh'
+        type: choice
+        default: hourly
+        options: [hourly, daily, flow]
+
+concurrency:
+  group: team-site-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Decide mode
+        id: mode
+        shell: powershell
+        run: |
+          $m = '${{ github.event.inputs.mode }}'
+          if (-not $m) {
+            switch ('${{ github.event.schedule }}') {
+              '50 3 * * 1-5' { $m = 'flow' }
+              '35 4 * * 1-5' { $m = 'daily' }
+              default        { $m = 'hourly' }
+            }
+          }
+          "mode=$m" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "mode = $m"
+
+      # Private config (people, account ids, roster) lives in repository secrets, never in the repo.
+      - name: Write private config
+        shell: powershell
+        env:
+          PM_JSON: ${{ secrets.PM_JSON }}
+          POD_KNOWLEDGE_JSON: ${{ secrets.POD_KNOWLEDGE_JSON }}
+          TEAM_JSON: ${{ secrets.TEAM_JSON }}
+          LEAVE_JSON: ${{ vars.LEAVE_JSON }}
+        run: |
+          $utf8 = New-Object System.Text.UTF8Encoding($false)
+          $cfg = Join-Path $env:GITHUB_WORKSPACE 'skills\product-manager\config'
+          $tu  = Join-Path $env:GITHUB_WORKSPACE 'skills\team-utilization\config'
+          New-Item -ItemType Directory -Force $tu | Out-Null
+          foreach ($v in 'JIRA_EMAIL','JIRA_TOKEN','PM_JSON','TEAM_JSON') { if (-not [Environment]::GetEnvironmentVariable($v)) { throw "Missing secret $v. See docs/DEPLOY.md." } }
+          [IO.File]::WriteAllText((Join-Path $cfg 'pm.json'), $env:PM_JSON, $utf8)
+          [IO.File]::WriteAllText((Join-Path $tu 'team.json'), $env:TEAM_JSON, $utf8)
+          if ($env:POD_KNOWLEDGE_JSON) { [IO.File]::WriteAllText((Join-Path $cfg 'pod-knowledge.json'), $env:POD_KNOWLEDGE_JSON, $utf8) }
+          $leave = if ($env:LEAVE_JSON) { $env:LEAVE_JSON } else { '[]' }
+          [IO.File]::WriteAllText((Join-Path $cfg 'leave.json'), $leave, $utf8)
+
+      # The scripts keep state (velocity history, fetch status, last pulls) in Documents\TeamUtilizationReports.
+      - name: Restore data cache
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~\Documents\TeamUtilizationReports
+          key: pm-data-${{ github.run_id }}
+          restore-keys: pm-data-
+
+      - name: Jira pulls
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $s = Join-Path $env:GITHUB_WORKSPACE 'skills\product-manager\scripts'
+          $dir = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'TeamUtilizationReports'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          function Run($name, [bool]$required) {
+            Write-Host "::group::$name"
+            try { & (Join-Path $s $name) } catch { Write-Host "::warning::$name failed: $($_.Exception.Message)"; if ($required) { throw } }
+            Write-Host '::endgroup::'
+          }
+          $mode = '${{ steps.mode.outputs.mode }}'
+          if ($mode -eq 'flow') {
+            Run 'Get-PmFlow.ps1' $false
+            Run 'Get-PmPrs.ps1' $false
+          }
+          if ($mode -in 'hourly','daily','flow') {
+            Run 'Get-PmPlan.ps1' $true
+            Run 'Get-PmBoard.ps1' $false
+            Run 'Get-PmMovement.ps1' $false
+            Run 'Get-PmReviewPrs.ps1' $false
+          }
+          if ($mode -eq 'daily') {
+            Run 'Get-PmVelocity.ps1' $false
+            Run 'Get-PmAssign.ps1' $false
+            Run 'Get-PmDelivered.ps1' $false
+          }
+
+      - name: Save data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~\Documents\TeamUtilizationReports
+          key: pm-data-${{ github.run_id }}
+
+      - name: Build team page
+        shell: powershell
+        run: |
+          $out = Join-Path $env:GITHUB_WORKSPACE 'web\data\team-plan.html'
+          New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null
+          & (Join-Path $env:GITHUB_WORKSPACE 'skills\product-manager\scripts\Build-PmTeamPage.ps1') -OutFile $out
+
+      - name: Deploy to Vercel
+        shell: powershell
+        working-directory: web
+        run: |
+          if (-not $env:VERCEL_TOKEN) { throw 'Missing secret VERCEL_TOKEN.' }
+          npm i -g vercel@68 | Out-Null
+          # Project settings (org and project id) come from the env; the page data in web/data is uploaded with the deploy.
+          vercel pull --yes --environment=production --token $env:VERCEL_TOKEN
+          vercel build --prod --token $env:VERCEL_TOKEN
+          vercel deploy --prebuilt --prod --token $env:VERCEL_TOKEN

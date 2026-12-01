@@ -1,0 +1,8 @@
+{
+  "name": "anant-team-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Password-gated host for the Amla Team Plan page (static data + small API).",
+  "engines": { "node": "22.x" }
+}
